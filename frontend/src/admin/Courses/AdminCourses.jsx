@@ -85,7 +85,7 @@ const AdminCourses = ({ user }) => {
   return (
     <Layout>
       <div className="admin-courses">
-        <div className="left">
+        <section className="admin-courses-list">
           <h1>All Courses</h1>
           <div className="dashboard-content">
             {courses && courses.length > 0 ? (
@@ -96,79 +96,92 @@ const AdminCourses = ({ user }) => {
               <p>No Courses Yet</p>
             )}
           </div>
-        </div>
+        </section>
 
-        <div className="right">
-          <div className="add-course">
-            <div className="course-form">
-              <h2>Add Course</h2>
-              <form onSubmit={submitHandler}>
-                <label htmlFor="text">Title</label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  required
-                />
+        <aside className="admin-courses-form">
+          <div className="course-form">
+            <h2>Add Course</h2>
+            <form onSubmit={submitHandler}>
+              <label htmlFor="title">Title</label>
+              <input
+                id="title"
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
 
-                <label htmlFor="text">Description</label>
-                <input
-                  type="text"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  required
-                />
+              <label htmlFor="description">Description</label>
+              <input
+                id="description"
+                type="text"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                required
+              />
 
-                <label htmlFor="text">Price</label>
-                <input
-                  type="number"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  required
-                />
+              <label htmlFor="price">Price</label>
+              <input
+                id="price"
+                type="number"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                required
+              />
 
-                <label htmlFor="text">createdBy</label>
-                <input
-                  type="text"
-                  value={createdBy}
-                  onChange={(e) => setCreatedBy(e.target.value)}
-                  required
-                />
+              <label htmlFor="createdBy">Created By</label>
+              <input
+                id="createdBy"
+                type="text"
+                value={createdBy}
+                onChange={(e) => setCreatedBy(e.target.value)}
+                required
+              />
 
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  <option value={""}>Select Category</option>
-                  {categories.map((e) => (
-                    <option value={e} key={e}>
-                      {e}
-                    </option>
-                  ))}
-                </select>
+              <label htmlFor="category">Category</label>
+              <select
+                id="category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">Select Category</option>
+                {categories.map((e) => (
+                  <option value={e} key={e}>
+                    {e}
+                  </option>
+                ))}
+              </select>
 
-                <label htmlFor="text">Duration</label>
-                <input
-                  type="number"
-                  value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
-                  required
-                />
+              <label htmlFor="duration">Duration (weeks)</label>
+              <input
+                id="duration"
+                type="number"
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
+                required
+              />
 
-                <input type="file" required onChange={changeImageHandler} />
-                {imagePrev && <img src={imagePrev} alt="" width={300} />}
+              <label htmlFor="thumbnail">Course Thumbnail</label>
+              <input
+                id="thumbnail"
+                type="file"
+                required
+                onChange={changeImageHandler}
+              />
+              {imagePrev && (
+                <img src={imagePrev} alt="Course preview" width={300} />
+              )}
 
-                <button
-                  type="submit"
-                  disabled={btnLoading}
-                  className="common-btn"
-                >
-                  {btnLoading ? "Please Wait..." : "Add"}
-                </button>
-              </form>
-            </div>
+              <button
+                type="submit"
+                disabled={btnLoading}
+                className="common-btn"
+              >
+                {btnLoading ? "Please Wait..." : "Add"}
+              </button>
+            </form>
           </div>
-        </div>
+        </aside>
       </div>
     </Layout>
   );

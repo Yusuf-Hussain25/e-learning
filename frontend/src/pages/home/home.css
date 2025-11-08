@@ -1,183 +1,298 @@
-/* General Styles */
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f7f9fc; /* Very light blue for the background */
-}
-
-/* Button Styles */
-.common-btn {
-  padding: 12px 24px;
-  font-size: 16px;
-  background-color: #4caf50; /* Green color for educational feel */
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease; /* Smooth transition for hover effect */
-}
-
-.common-btn:hover {
-  background-color: #45a049; /* Darker green on hover */
-  transform: translateY(-2px); /* Slight lift effect */
-}
-
-/* Home Section */
 .home {
-  background: #ffffff; /* White background for clean look */
-  color: #333; /* Dark text for contrast */
-  padding: 100px 20px;
-  text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
-}
-
-.home-content {
-  max-width: 800px;
-  margin: 0 auto;
-  animation: fadeInUp 1s ease;
-}
-
-.home-content h1 {
-  font-size: 48px;
-  font-weight: bold;
-  margin-bottom: 20px;
-  color: #2c3e50; /* Dark blue for headings */
-  animation: fadeIn 2s ease-in;
-}
-
-.home-content p {
-  font-size: 20px;
-  color: #7f8c8d; /* Muted gray for text */
-  margin-bottom: 40px;
-  animation: fadeIn 2s ease-in;
-}
-
-.home-content button {
-  padding: 12px 24px;
-  background-color: #4caf50; /* Green for button */
-  border-radius: 8px;
-  font-size: 16px;
-  transition: background-color 0.3s ease;
-}
-
-.home-content button:hover {
-  background-color: #45a049; /* Darker green on hover */
-}
-
-/* Why Choose Us Section */
-.features {
-  text-align: center;
-  padding: 60px 20px;
-  background-color: #f1f5f8; /* Very light grey background */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  margin-top: 60px;
-  border-radius: 8px; /* Rounded corners */
-}
-
-.features h2 {
-  font-size: 32px;
-  margin-bottom: 30px;
-  color: #2c3e50; /* Dark blue heading */
-  font-weight: bold;
-}
-
-.feature-boxes {
+  max-width: 1120px;
+  margin: 4.5rem auto;
+  padding: 0 1.5rem 4rem;
   display: flex;
-  justify-content: space-around;
-  gap: 20px;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding: 3.5rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto 50%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.22),
+    transparent 60%
+  );
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -35% -40% auto;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.2), transparent 60%);
+  z-index: -1;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.hero-pill {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 4vw, 3.3rem);
+  line-height: 1.1;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.hero-content p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
   flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.feature-box {
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  width: 30%;
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.stat-card {
+  padding: 1.5rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: var(--backdrop-blur);
+  text-align: left;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.hero-media {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.media-card {
+  padding: 1.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.media-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+
+.media-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.media-card.primary {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.1),
+    rgba(255, 255, 255, 0.85)
+  );
+}
+
+.media-card.secondary {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.1),
+    rgba(255, 255, 255, 0.88)
+  );
+}
+
+.media-card.accent {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.12),
+    rgba(255, 255, 255, 0.88)
+  );
+}
+
+.media-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.section-header {
   text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  color: var(--color-text);
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  padding: 2.1rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--color-border);
 }
 
-.feature-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
 }
 
-.feature-box h3 {
-  font-size: 22px;
-  margin-bottom: 15px;
-  color: #16a085; /* Soft teal for feature box headers */
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  background: rgba(99, 102, 241, 0.12);
+  margin-bottom: 1.1rem;
 }
 
-.feature-box p {
-  font-size: 16px;
-  color: #7f8c8d; /* Muted gray for text */
+.feature-card h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: 1.2rem;
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+.feature-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.testimonials-wrap {
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 1024px) {
+  .home {
+    margin: 3.5rem auto;
+    gap: 3rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .media-card {
+    padding: 1.4rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Media Queries for Responsiveness */
 @media (max-width: 768px) {
-  .home-content h1 {
-    font-size: 32px;
+  .home {
+    padding: 0 1.1rem 3rem;
+    gap: 2.5rem;
   }
 
-  .home-content p {
-    font-size: 16px;
+  .hero {
+    padding: 2.5rem;
   }
 
-  .common-btn {
-    font-size: 14px;
-    padding: 10px 20px;
+  .hero-media {
+    grid-template-columns: 1fr;
   }
 
-  .feature-boxes {
-    flex-direction: column;
-    gap: 30px;
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .feature-box {
-    width: 80%;
-    margin: 0 auto;
+  .feature-grid {
+    grid-template-columns: 1fr;
   }
 
-  .features {
-    padding: 40px 20px;
+  .testimonials-wrap {
+    padding: 2.2rem 1.8rem;
   }
 }
 
-@media (max-width: 480px) {
-  .home-content h1 {
-    font-size: 24px;
+@media (max-width: 540px) {
+  .hero {
+    padding: 2rem 1.5rem;
   }
 
-  .home-content p {
-    font-size: 14px;
+  .hero-stats {
+    grid-template-columns: 1fr;
   }
 
-  .common-btn {
-    font-size: 14px;
-    padding: 10px 18px;
+  .hero-actions {
+    flex-direction: column;
   }
 }

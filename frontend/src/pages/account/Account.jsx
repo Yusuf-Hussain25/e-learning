@@ -23,7 +23,10 @@ const Account = ({ user }) => {
       {user && (
         <div className="profile-card">
           <h2 className="profile-title">Welcome, {user.name}!</h2>
-          <p className="profile-quote">"Unlock your potential and aim for the stars. Your journey begins here!"</p>
+          <p className="profile-quote">
+            "Unlock your potential and aim for the stars. Your journey begins
+            here!"
+          </p>
 
           <div className="profile-content">
             <div className="profile-info">
@@ -40,22 +43,26 @@ const Account = ({ user }) => {
             <div className="cta-section">
               <h3 className="cta-title">Your Dashboard Awaits!</h3>
               <p className="cta-text">
-                Explore courses, track your progress, and access exclusive content to elevate your skills and reach your goals.
+                Explore courses, track your progress, and access exclusive
+                content to elevate your skills and reach your goals.
               </p>
               <div className="button-container">
-                <button onClick={() => navigate(`/${user._id}/dashboard`)} className="action-btn">
-                  <MdDashboard />
-                  Go to Dashboard
+                <button
+                  onClick={() => navigate(`/${user._id}/dashboard`)}
+                  className="common-btn secondary"
+                >
+                  <MdDashboard /> Go to Dashboard
                 </button>
                 {user.role === "admin" && (
-                  <button onClick={() => navigate(`/admin/dashboard`)} className="action-btn">
-                    <MdDashboard />
-                    Admin Dashboard
+                  <button
+                    onClick={() => navigate(`/admin/dashboard`)}
+                    className="common-btn secondary"
+                  >
+                    <MdDashboard /> Admin Dashboard
                   </button>
                 )}
-                <button onClick={logoutHandler} className="logout-btn">
-                  <IoMdLogOut />
-                  Logout
+                <button onClick={logoutHandler} className="common-btn danger">
+                  <IoMdLogOut /> Logout
                 </button>
               </div>
             </div>

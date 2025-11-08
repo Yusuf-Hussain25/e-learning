@@ -1,63 +1,70 @@
 .course-study-page {
-  padding: 50px 20px;
-  background-color: #f0f4f8;
+  max-width: 960px;
+  margin: 4rem auto;
+  padding: 0 1.5rem 4rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 80vh;
   justify-content: center;
-  font-family: 'Arial', sans-serif;
-  animation: fadeInUp 0.8s ease-in-out;
 }
 
-.course-study-page h2 {
-  font-size: 32px;
-  color: #5d2f9e;
-  font-weight: bold;
+.course-study-card {
+  width: 100%;
+  padding: 3rem 3.2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
   text-align: center;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  letter-spacing: 2px;
 }
 
-.course-study-page h4,
-.course-study-page h5 {
-  font-size: 22px;
-  color: #6f4f9f;
-  text-align: center;
-  margin: 10px 0;
+.course-study-card img {
+  width: clamp(220px, 40vw, 360px);
+  height: clamp(160px, 32vw, 240px);
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.course-study-card h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3vw, 2.6rem);
+  color: var(--color-text);
+}
+
+.course-study-card h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  max-width: 680px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: center;
   font-weight: 600;
+  color: var(--color-primary);
 }
 
-.course-study-page a {
-  text-decoration: none;
-  background-color: #8370ff;
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 20px;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.course-study-actions {
+  display: flex;
+  justify-content: center;
 }
 
-
-
-.course-study-page a:active {
-  transform: translateY(0);
+.course-study-actions .common-btn {
+  padding-inline: 2.6rem;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@media (max-width: 768px) {
+  .course-study-card {
+    padding: 2.5rem 1.8rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .course-meta {
+    gap: 0.75rem;
   }
 }

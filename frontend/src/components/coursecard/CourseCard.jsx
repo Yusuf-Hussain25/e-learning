@@ -71,13 +71,10 @@ const CourseCard = ({ course }) => {
         </button>
       )}
 
-      <br />
-
       {user && user.role === "admin" && (
         <button
           onClick={() => deleteHandler(course._id)}
-          className="common-btn"
-          style={{ background: "red" }}
+          className="common-btn danger"
         >
           Delete
         </button>

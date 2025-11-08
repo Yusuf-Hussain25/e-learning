@@ -9,7 +9,7 @@ import { TiTick } from "react-icons/ti";
 
 const Lecture = ({ user }) => {
   const [lectures, setLectures] = useState([]);
-  const [lecture, setLecture] = useState([]);
+  const [lecture, setLecture] = useState({});
   const [loading, setLoading] = useState(true);
   const [lecLoading, setLecLoading] = useState(false);
   const [show, setShow] = useState(false);
@@ -154,14 +154,11 @@ const Lecture = ({ user }) => {
           },
         }
       );
-      console.log(data.message);
       fetchProgress();
     } catch (error) {
       console.log(error);
     }
   };
-
-  console.log(progress);
 
   useEffect(() => {
     fetchLectures();
@@ -172,41 +169,43 @@ const Lecture = ({ user }) => {
       {loading ? (
         <Loading />
       ) : (
-        <>
-          <div className="progress">
-            Lecture completed - {completedLec} out of {lectLength} <br />
-            <progress value={completed} max={100}></progress> {completed} %
+        <div className="lecture-wrapper">
+          <div className="lecture-progress">
+            <span>
+              Lecture completed – {completedLec} of {lectLength}
+            </span>
+            <progress value={completed} max={100}></progress>
+            <span>{completed}%</span>
           </div>
           <div className="lecture-page">
-            <div className="left">
+            <div className="lecture-main">
               {lecLoading ? (
                 <Loading />
-              ) : (
+              ) : lecture.video ? (
                 <>
-                  {lecture.video ? (
-                    <>
-                      <video
-                        src={`${server}/${lecture.video}`}
-                        width={"100%"}
-                        controls
-                        controlsList="nodownload noremoteplayback"
-                        disablePictureInPicture
-                        disableRemotePlayback
-                        autoPlay
-                        onEnded={() => addProgress(lecture._id)}
-                      ></video>
-                      <h1>{lecture.title}</h1>
-                      <h3>{lecture.description}</h3>
-                    </>
-                  ) : (
-                    <h1>Please Select a Lecture</h1>
-                  )}
+                  <video
+                    src={`${server}/${lecture.video}`}
+                    width="100%"
+                    controls
+                    controlsList="nodownload noremoteplayback"
+                    disablePictureInPicture
+                    disableRemotePlayback
+                    autoPlay
+                    onEnded={() => addProgress(lecture._id)}
+                  ></video>
+                  <h1>{lecture.title}</h1>
+                  <h3>{lecture.description}</h3>
                 </>
+              ) : (
+                <h1>Please Select a Lecture</h1>
               )}
             </div>
-            <div className="right">
+            <div className="lecture-sidebar">
               {user && user.role === "admin" && (
-                <button className="common-btn" onClick={() => setShow(!show)}>
+                <button
+                  className="common-btn secondary"
+                  onClick={() => setShow(!show)}
+                >
                   {show ? "Close" : "Add Lecture +"}
                 </button>
               )}
@@ -215,36 +214,34 @@ const Lecture = ({ user }) => {
                 <div className="lecture-form">
                   <h2>Add Lecture</h2>
                   <form onSubmit={submitHandler}>
-                    <label htmlFor="text">Title</label>
+                    <label htmlFor="title">Title</label>
                     <input
+                      id="title"
                       type="text"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       required
                     />
 
-                    <label htmlFor="text">Description</label>
+                    <label htmlFor="description">Description</label>
                     <input
+                      id="description"
                       type="text"
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       required
                     />
 
+                    <label htmlFor="video">Upload Video</label>
                     <input
+                      id="video"
                       type="file"
-                      placeholder="choose video"
                       onChange={changeVideoHandler}
                       required
                     />
 
                     {videoPrev && (
-                      <video
-                        src={videoPrev}
-                        alt=""
-                        width={300}
-                        controls
-                      ></video>
+                      <video src={videoPrev} width={280} controls></video>
                     )}
 
                     <button
@@ -258,48 +255,51 @@ const Lecture = ({ user }) => {
                 </div>
               )}
 
-              {lectures && lectures.length > 0 ? (
-                lectures.map((e, i) => (
-                  <>
-                    <div
-                      onClick={() => fetchLecture(e._id)}
-                      key={i}
-                      className={`lecture-number ${
-                        lecture._id === e._id && "active"
-                      }`}
-                    >
-                      {i + 1}. {e.title}{" "}
-                      {progress[0] &&
-                        progress[0].completedLectures.includes(e._id) && (
-                          <span
-                            style={{
-                              background: "red",
-                              padding: "2px",
-                              borderRadius: "6px",
-                              color: "greenyellow",
-                            }}
-                          >
-                            <TiTick />
-                          </span>
-                        )}
-                    </div>
-                    {user && user.role === "admin" && (
-                      <button
-                        className="common-btn"
-                        style={{ background: "red" }}
-                        onClick={() => deleteHandler(e._id)}
+              <div className="lecture-list">
+                {lectures && lectures.length > 0 ? (
+                  lectures.map((e, i) => {
+                    const isCompleted = progress[0]?.completedLectures.includes(
+                      e._id
+                    );
+                    const isActive = lecture?._id === e._id;
+                    return (
+                      <div
+                        key={e._id}
+                        className={`lecture-item ${isActive ? "active" : ""}`}
+                        onClick={() => fetchLecture(e._id)}
                       >
-                        Delete {e.title}
-                      </button>
-                    )}
-                  </>
-                ))
-              ) : (
-                <p>No Lectures Yet!</p>
-              )}
+                        <div className="lecture-title">
+                          <span className="lecture-index">{i + 1}.</span>
+                          <span>{e.title}</span>
+                        </div>
+                        <div className="lecture-admin-actions">
+                          {isCompleted && (
+                            <span className="lecture-status">
+                              <TiTick />
+                            </span>
+                          )}
+                          {user && user.role === "admin" && (
+                            <button
+                              className="common-btn danger"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                deleteHandler(e._id);
+                              }}
+                            >
+                              Delete
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <p className="lecture-empty">No lectures yet.</p>
+                )}
+              </div>
             </div>
           </div>
-        </>
+        </div>
       )}
     </>
   );

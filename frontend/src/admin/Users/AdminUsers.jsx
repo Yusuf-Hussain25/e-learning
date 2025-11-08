@@ -52,12 +52,11 @@ const AdminUsers = ({ user }) => {
     }
   };
 
-  console.log(users);
   return (
     <Layout>
       <div className="users">
         <h1>All Users</h1>
-        <table border={"black"}>
+        <table className="users-table">
           <thead>
             <tr>
               <td>#</td>
@@ -68,10 +67,10 @@ const AdminUsers = ({ user }) => {
             </tr>
           </thead>
 
-          {users &&
-            users.map((e, i) => (
-              <tbody>
-                <tr>
+          <tbody>
+            {users &&
+              users.map((e, i) => (
+                <tr key={e._id}>
                   <td>{i + 1}</td>
                   <td>{e.name}</td>
                   <td>{e.email}</td>
@@ -79,14 +78,14 @@ const AdminUsers = ({ user }) => {
                   <td>
                     <button
                       onClick={() => updateRole(e._id)}
-                      className="common-btn"
+                      className="common-btn secondary"
                     >
                       Update Role
                     </button>
                   </td>
                 </tr>
-              </tbody>
-            ))}
+              ))}
+          </tbody>
         </table>
       </div>
     </Layout>

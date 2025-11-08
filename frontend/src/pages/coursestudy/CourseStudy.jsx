@@ -20,14 +20,20 @@ const CourseStudy = ({ user }) => {
     <>
       {course && (
         <div className="course-study-page">
-          <img src={`${server}/${course.image}`} alt="" width={350} />
-          <h2>{course.title}</h2>
-          <h4>{course.description}</h4>
-          <h5>by - {course.createdBy}</h5>
-          <h5>Duration - {course.duration} weeks</h5>
-          <Link to={`/lectures/${course._id}`}>
-            <h2>Lectures</h2>
-          </Link>
+          <div className="course-study-card">
+            <img src={`${server}/${course.image}`} alt={course.title} />
+            <h2>{course.title}</h2>
+            <h4>{course.description}</h4>
+            <div className="course-meta">
+              <span>By {course.createdBy}</span>
+              <span>{course.duration} week programme</span>
+            </div>
+            <div className="course-study-actions">
+              <Link to={`/lectures/${course._id}`} className="common-btn">
+                View Lectures
+              </Link>
+            </div>
+          </div>
         </div>
       )}
     </>

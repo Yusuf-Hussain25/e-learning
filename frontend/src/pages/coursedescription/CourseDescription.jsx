@@ -108,20 +108,28 @@ const CourseDescription = ({ user }) => {
 
               <p>{course.description}</p>
 
-              <p>Let's get started with course At ₹{course.price}</p>
-
-              {user && user.subscription.includes(course._id) ? (
-                <button
-                  onClick={() => navigate(`/course/study/${course._id}`)}
-                  className="common-btn"
-                >
-                  Study
-                </button>
-              ) : (
-                <button onClick={checkoutHandler} className="common-btn">
-                  Buy Now
-                </button>
-              )}
+              <div className="course-actions surface">
+                <div>
+                  <p className="course-price">
+                    Unlock full access for ₹{course.price}
+                  </p>
+                  <p className="course-note">
+                    One-time payment for lifetime updates and mentor sessions.
+                  </p>
+                </div>
+                {user && user.subscription.includes(course._id) ? (
+                  <button
+                    onClick={() => navigate(`/course/study/${course._id}`)}
+                    className="common-btn"
+                  >
+                    Continue Learning
+                  </button>
+                ) : (
+                  <button onClick={checkoutHandler} className="common-btn">
+                    Buy Now
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </>
